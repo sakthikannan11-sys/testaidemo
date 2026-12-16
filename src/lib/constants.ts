@@ -1,0 +1,11 @@
+export const FREE_SHIPPING_CENTS = 7500;
+export const SHIPPING_CENTS = 599;
+export const TAX_RATE = 0.08;
+export const SAVE_PROMO = 'SAVE10';
+export const EXPIRED_PROMO = 'EXPIRED';
+export const DEMO_PASSWORD = 'secret_sauce';
+export const MAX_PRICE_DOLLARS = 300;
+export const LOW_STOCK_AT = 5;
+export const SEARCH_DEBOUNCE_MS = 300;
+export const GLITCH_DELAY_MS = 3000;
+export const RANDOM_ERROR_RATE = 0.45;

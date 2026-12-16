@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+code,
+.font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:focus-visible {
+  outline: 2px solid #312e81;
+  outline-offset: 2px;
+}
+
+body[data-persona='problem_user'] [data-testid^='product-card-'] {
+  transform: rotate(-1.4deg);
+  margin-top: 12px;
+}
+
+body[data-persona='problem_user'] [data-testid^='add-to-cart-btn-'] {
+  margin-left: 26px;
+  margin-top: 10px;
+}
+
+body[data-persona='problem_user'] [data-testid^='product-price-'] {
+  display: inline-block;
+  transform: translateX(16px) rotate(2deg);
+}
+
+body[data-persona='problem_user'] [data-testid='cart-button'] {
+  transform: translateY(6px) rotate(-2deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
