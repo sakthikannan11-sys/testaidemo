@@ -4,6 +4,10 @@ A captcha-free e-commerce sandbox for practicing UI, API, and end-to-end automat
 
 The storefront is deterministic until you opt into chaos from the QA control panel. Every interactive control exposes a stable `data-testid`. Money in the API is integer cents so assertions do not depend on floating point.
 
+## Live demo
+
+[https://testaidemo.vercel.app/](https://testaidemo.vercel.app/)
+
 ## Quick start
 
 ```bash
@@ -11,9 +15,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-Node.js 20 or newer is required. No environment variables are required.
+Node.js 20 or newer is required. No environment variables are required. The local server listens on port 3000. Use the live demo above when you do not need a local copy.
 
 Click **Reset** in the header (`data-testid="reset-app-state-btn"`) between suites. It clears the session, cart, wishlist, orders, inventory flags, and QA toggles, then reloads the home page. Wait until `document.body.dataset.appReady === "true"` before asserting cart or persona state.
 
