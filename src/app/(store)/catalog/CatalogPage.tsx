@@ -107,9 +107,9 @@ function CatalogBrowser() {
 
   return (
     <div className="space-y-8">
-      <div>
+      <div className="rounded-3xl bg-gradient-to-r from-sky-600 via-indigo-600 to-fuchsia-600 px-6 py-8 text-white shadow-md">
         <h1 className="text-3xl font-semibold">Product catalog</h1>
-        <p className="mt-2 max-w-2xl text-sm text-zinc-600">
+        <p className="mt-2 max-w-2xl text-sm text-sky-50">
           Search is debounced by {SEARCH_DEBOUNCE_MS}ms. Category, sort, and price filters run against the mock API.
         </p>
       </div>

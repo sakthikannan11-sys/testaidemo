@@ -35,7 +35,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </Link>
       <div className="flex flex-1 flex-col px-4 pb-4 pt-2">
-        <p data-testid={`product-category-${product.slug}`} className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+        <p data-testid={`product-category-${product.slug}`} className={`text-xs font-semibold uppercase tracking-wide ${product.category === 'electronics' ? 'text-sky-700' : product.category === 'apparel' ? 'text-rose-700' : 'text-amber-700'}`}>
           {categoryLabel(product.category)}
         </p>
         <p

@@ -25,7 +25,7 @@ export function Header({ locked = false }: { locked?: boolean }) {
   const stable = qa.ready && !qa.dynamicIds && qa.latencyMs === 0 && !qa.randomErrors;
 
   return (
-    <header inert={locked ? true : undefined} className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
+    <header inert={locked ? true : undefined} className="sticky top-0 z-40 border-b border-indigo-900 bg-gradient-to-r from-indigo-700 via-violet-600 to-fuchsia-600 text-white shadow-md">
       <a
         href="#main"
         data-testid="skip-to-content"
@@ -34,24 +34,24 @@ export function Header({ locked = false }: { locked?: boolean }) {
         Skip to content
       </a>
       <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2">
-        <Link href="/" data-testid="logo" className="mr-2 text-base font-semibold tracking-tight text-zinc-950">
-          Test<span className="text-indigo-600">AI</span>demo
+        <Link href="/" data-testid="logo" className="mr-2 text-base font-semibold tracking-tight text-white">
+          Test<span className="text-amber-300">AI</span>demo
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-          <Link href="/catalog" data-testid="nav-catalog" className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100">
+          <Link href="/catalog" data-testid="nav-catalog" className="rounded-lg px-3 py-2 text-sm font-semibold text-white/95 hover:bg-white/15">
             Catalog
           </Link>
           <ShopMenu />
-          <Link href="/orders" data-testid="nav-orders" className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100">
+          <Link href="/orders" data-testid="nav-orders" className="rounded-lg px-3 py-2 text-sm font-semibold text-white/95 hover:bg-white/15">
             Orders
           </Link>
-          <Link href="/wishlist" data-testid="nav-wishlist" className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100">
+          <Link href="/wishlist" data-testid="nav-wishlist" className="rounded-lg px-3 py-2 text-sm font-semibold text-white/95 hover:bg-white/15">
             Wishlist <span data-testid="wishlist-count">{wishlist.length}</span>
           </Link>
-          <Link href="/guide" data-testid="nav-guide" className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100">
+          <Link href="/guide" data-testid="nav-guide" className="rounded-lg px-3 py-2 text-sm font-semibold text-white/95 hover:bg-white/15">
             Guide
           </Link>
-          <Link href="/admin/inventory" data-testid="nav-admin" className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100">
+          <Link href="/admin/inventory" data-testid="nav-admin" className="rounded-lg px-3 py-2 text-sm font-semibold text-white/95 hover:bg-white/15">
             Admin
           </Link>
         </nav>
@@ -70,14 +70,14 @@ export function Header({ locked = false }: { locked?: boolean }) {
           >
             {qa.ready ? qaStatusLabel(qa) : 'QA · …'}
           </span>
-          <button type="button" data-testid="qa-panel-toggle" className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100" onClick={openQa}>
+          <button type="button" data-testid="qa-panel-toggle" className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-white hover:bg-white/15" onClick={openQa}>
             <span className="sr-only">Open QA control panel</span>
             <span aria-hidden="true">QA</span>
           </button>
-          <button type="button" data-testid="support-open" className="hidden rounded-lg px-2 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 sm:inline-flex" onClick={openSupport}>
+          <button type="button" data-testid="support-open" className="hidden rounded-lg px-2 py-2 text-sm font-semibold text-white hover:bg-white/15 sm:inline-flex" onClick={openSupport}>
             Support
           </button>
-          <button type="button" data-testid="reset-app-state-btn" className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100" onClick={resetApp}>
+          <button type="button" data-testid="reset-app-state-btn" className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-white hover:bg-white/15" onClick={resetApp}>
             <span className="sr-only">Reset app state</span>
             <span aria-hidden="true">Reset</span>
           </button>
@@ -85,7 +85,7 @@ export function Header({ locked = false }: { locked?: boolean }) {
             type="button"
             data-testid="cart-button"
             aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
-            className="shrink-0 whitespace-nowrap rounded-lg bg-zinc-950 px-3 py-2 text-sm font-semibold text-white"
+            className="shrink-0 whitespace-nowrap rounded-lg bg-amber-300 px-3 py-2 text-sm font-semibold text-amber-950"
             onClick={() => {
               if (pathname === '/cart') {
                 document.querySelector('[data-testid="cart-page-title"]')?.scrollIntoView();
@@ -97,18 +97,18 @@ export function Header({ locked = false }: { locked?: boolean }) {
             Cart <span data-testid="cart-count">{cartCount}</span>
           </button>
           {session ? (
-            <button type="button" data-testid="nav-logout" className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100" onClick={logout}>
+            <button type="button" data-testid="nav-logout" className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-white hover:bg-white/15" onClick={logout}>
               Log out
             </button>
           ) : (
-            <Link href="/login" data-testid="nav-login" className="rounded-lg px-2 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50">
+            <Link href="/login" data-testid="nav-login" className="rounded-lg px-2 py-2 text-sm font-semibold text-amber-200 hover:bg-white/15">
               Log in
             </Link>
           )}
           <button
             type="button"
             data-testid="mobile-menu-toggle"
-            className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-zinc-800 lg:hidden"
+            className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-white lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileOpen((value) => !value)}
@@ -118,28 +118,28 @@ export function Header({ locked = false }: { locked?: boolean }) {
         </div>
       </div>
       {mobileOpen ? (
-        <nav id="mobile-navigation" aria-label="Mobile" data-testid="mobile-nav" className="space-y-1 border-t border-zinc-200 px-4 py-3 lg:hidden">
+        <nav id="mobile-navigation" aria-label="Mobile" data-testid="mobile-nav" className="space-y-1 border-t border-white/20 bg-indigo-800/40 px-4 py-3 lg:hidden">
           {NAV.map((item) => (
             <Link
               key={item.testId}
               href={item.href}
               data-testid={item.testId.replace('nav-', 'mobile-nav-')}
-              className="block rounded-lg px-3 py-2 text-sm font-semibold text-zinc-800 hover:bg-zinc-100"
+              className="block rounded-lg px-3 py-2 text-sm font-semibold text-white hover:bg-white/15"
               onClick={() => setMobileOpen(false)}
             >
               {item.label}
             </Link>
           ))}
-          <Link href="/catalog?category=electronics" data-testid="mobile-nav-electronics" className="block rounded-lg px-3 py-2 text-sm text-zinc-700" onClick={() => setMobileOpen(false)}>
+          <Link href="/catalog?category=electronics" data-testid="mobile-nav-electronics" className="block rounded-lg px-3 py-2 text-sm text-sky-100" onClick={() => setMobileOpen(false)}>
             Electronics
           </Link>
-          <Link href="/catalog?category=apparel" data-testid="mobile-nav-apparel" className="block rounded-lg px-3 py-2 text-sm text-zinc-700" onClick={() => setMobileOpen(false)}>
+          <Link href="/catalog?category=apparel" data-testid="mobile-nav-apparel" className="block rounded-lg px-3 py-2 text-sm text-rose-100" onClick={() => setMobileOpen(false)}>
             Apparel
           </Link>
-          <Link href="/catalog?category=books" data-testid="mobile-nav-books" className="block rounded-lg px-3 py-2 text-sm text-zinc-700" onClick={() => setMobileOpen(false)}>
+          <Link href="/catalog?category=books" data-testid="mobile-nav-books" className="block rounded-lg px-3 py-2 text-sm text-amber-100" onClick={() => setMobileOpen(false)}>
             Books
           </Link>
-          <button type="button" data-testid="mobile-support-open" className="block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-zinc-800" onClick={() => { setMobileOpen(false); openSupport(); }}>
+          <button type="button" data-testid="mobile-support-open" className="block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-white" onClick={() => { setMobileOpen(false); openSupport(); }}>
             Support
           </button>
           <p data-testid="mobile-persona-badge" className="px-3 py-2 text-xs font-semibold text-indigo-800 sm:hidden">

@@ -63,7 +63,7 @@ export function ShopMenu() {
         aria-expanded={open}
         aria-haspopup="menu"
         aria-controls={menuId}
-        className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100"
+        className="rounded-lg px-3 py-2 text-sm font-semibold text-white hover:bg-white/15"
         onClick={togglePinned}
         onFocus={show}
       >
