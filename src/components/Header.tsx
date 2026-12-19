@@ -1,12 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ShopMenu } from '@/components/ShopMenu';
 import { useAppState } from '@/context/AppState';
 import { qaStatusLabel, useQA } from '@/context/QAContext';
 import { useOverlays } from '@/context/Overlays';
+
+const MENU_CLOSE_DELAY_MS = 3000;
 
 const NAV = [
   { href: '/catalog', testId: 'nav-catalog', label: 'Catalog' },
@@ -22,7 +24,26 @@ export function Header({ locked = false }: { locked?: boolean }) {
   const qa = useQA();
   const { openCart, openQa, openSupport } = useOverlays();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<number | null>(null);
   const stable = qa.ready && !qa.dynamicIds && qa.latencyMs === 0 && !qa.randomErrors;
+
+  const cancelMenuClose = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+
+  const scheduleMenuClose = () => {
+    cancelMenuClose();
+    closeTimer.current = window.setTimeout(() => setMobileOpen(false), MENU_CLOSE_DELAY_MS);
+  };
+
+  const leaveMenu = (next: EventTarget | null) => {
+    if (next instanceof Node && menuRef.current?.contains(next)) return;
+    scheduleMenuClose();
+  };
+
+  useEffect(() => () => cancelMenuClose(), []);
 
   return (
     <header inert={locked ? true : undefined} className="sticky top-0 z-40 border-b border-indigo-900 bg-gradient-to-r from-indigo-700 via-violet-600 to-fuchsia-600 text-white shadow-md">
@@ -105,19 +126,35 @@ export function Header({ locked = false }: { locked?: boolean }) {
               Log in
             </Link>
           )}
-          <div className="relative">
+          <div
+            ref={menuRef}
+            className="relative"
+            onMouseEnter={cancelMenuClose}
+            onMouseLeave={(event) => leaveMenu(event.relatedTarget)}
+            onFocus={cancelMenuClose}
+            onBlur={(event) => leaveMenu(event.relatedTarget)}
+          >
             <button
               type="button"
               data-testid="mobile-menu-toggle"
               className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-white hover:bg-white/15"
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
-              onClick={() => setMobileOpen((value) => !value)}
+              onClick={() => {
+                cancelMenuClose();
+                setMobileOpen((value) => !value);
+              }}
             >
               Menu
             </button>
             {mobileOpen ? (
-              <nav id="mobile-navigation" aria-label="Mobile" data-testid="mobile-nav" className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-indigo-100 bg-white p-2 text-zinc-900 shadow-lg">
+              <nav
+                id="mobile-navigation"
+                aria-label="Mobile"
+                data-testid="mobile-nav"
+                className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-indigo-100 bg-white p-2 text-zinc-900 shadow-lg"
+                onMouseEnter={cancelMenuClose}
+              >
                 {NAV.map((item) => (
                   <Link
                     key={item.testId}
