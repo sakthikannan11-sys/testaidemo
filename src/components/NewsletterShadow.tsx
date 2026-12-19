@@ -13,12 +13,14 @@ export function NewsletterShadow() {
     shadow.innerHTML = `
       <style>
         :host { display: block; }
-        form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-        label { font-size: 14px; font-weight: 600; }
-        input { border: 1px solid #d4d4d8; border-radius: 8px; padding: 8px 10px; min-width: 220px; }
-        button { background: #4f46e5; color: white; border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer; }
-        .error { color: #b91c1c; font-size: 14px; width: 100%; }
-        .ok { color: #047857; font-size: 14px; width: 100%; }
+        form { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 0; }
+        label { font-size: 13px; font-weight: 600; color: #e2e8f0; white-space: nowrap; }
+        input { border: 1px solid #334155; border-radius: 8px; padding: 6px 10px; width: 240px; max-width: 100%; background: #fff; color: #0f172a; }
+        button { background: #4f46e5; color: white; border: 0; border-radius: 8px; padding: 6px 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        p { margin: 0; }
+        p:empty { display: none; }
+        .error { color: #b91c1c; font-size: 13px; width: 100%; }
+        .ok { color: #047857; font-size: 13px; width: 100%; }
       </style>
       <form data-testid="shadow-newsletter-form" novalidate>
         <label for="shadow-newsletter-email">Email</label>
@@ -49,10 +51,10 @@ export function NewsletterShadow() {
   }, []);
 
   return (
-    <section data-testid="newsletter-shadow-host" aria-label="Newsletter" className="space-y-3">
-      <h2 className="text-sm font-semibold text-zinc-950">Newsletter</h2>
-      <p className="text-sm text-zinc-600">This signup lives inside a shadow DOM root.</p>
-      <div ref={hostRef} data-testid="shadow-host" />
+    <section data-testid="newsletter-shadow-host" aria-label="Newsletter" className="space-y-1 text-center">
+      <h2 className="text-sm font-semibold leading-4 text-white">Newsletter</h2>
+      <p className="text-[11px] leading-4 text-slate-400">This signup lives inside a shadow DOM root.</p>
+      <div ref={hostRef} data-testid="shadow-host" className="flex justify-center" />
       {echo ? <p data-testid="newsletter-subscribed-echo">Subscribed {echo}</p> : null}
     </section>
   );

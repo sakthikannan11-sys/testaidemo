@@ -1,24 +1,36 @@
 import Link from 'next/link';
 import { NewsletterShadow } from '@/components/NewsletterShadow';
 
+const linkClass = 'text-sm text-slate-300 transition hover:text-white';
+
 export function Footer({ locked = false }: { locked?: boolean }) {
   return (
-    <footer inert={locked ? true : undefined} data-testid="footer" className="mt-16 border-t border-indigo-900 bg-gradient-to-r from-indigo-950 via-violet-900 to-fuchsia-900 text-indigo-50">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr]">
-        <div className="rounded-2xl bg-white p-4 text-zinc-950">
+    <footer inert={locked ? true : undefined} data-testid="footer" className="mt-8 bg-[#0b1220] text-slate-300">
+      <div className="mx-auto flex max-w-5xl flex-col items-center px-6 py-4 text-center">
+        <div className="flex items-center justify-center gap-2">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-teal-400 text-xs font-bold text-slate-950">TA</span>
+          <p className="text-sm font-semibold text-white">TestAIdemo</p>
+        </div>
+        <p className="mt-1 text-xs leading-5 text-slate-400">
+          An e-commerce testing sandbox designed for automated testing purposes.
+        </p>
+        <nav aria-label="Footer" className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+          <Link href="/catalog" data-testid="footer-catalog" className={linkClass}>Catalog</Link>
+          <Link href="/cart" className={linkClass}>Cart</Link>
+          <Link href="/orders" className={linkClass}>Orders</Link>
+          <Link href="/guide" data-testid="footer-guide" className={linkClass}>Test guide</Link>
+          <Link href="/login" data-testid="footer-login" className={linkClass}>Log in</Link>
+          <Link href="/wishlist" className={linkClass}>Wishlist</Link>
+        </nav>
+        <p className="mt-2 text-xs text-slate-400">Mock payments only. Do not enter real card numbers.</p>
+        <div className="mt-3">
           <NewsletterShadow />
         </div>
-        <div>
-          <p className="text-sm font-semibold text-amber-200">TestAIdemo</p>
-          <p className="mt-2 max-w-sm text-sm text-indigo-100">
-            Mock payments only. Do not enter real card numbers. Built for testing purposes.
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 border-t border-white/10 pt-3 text-xs text-slate-400">
+          <p>© 2026 TestAIdemo. Built for testing purposes.</p>
+          <p>
+            Developed by <span className="font-medium text-teal-300">Sakthi kannan Annan Babu</span>
           </p>
-          <nav aria-label="Footer" className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
-            <Link href="/catalog" data-testid="footer-catalog" className="text-amber-200">Catalog</Link>
-            <Link href="/guide" data-testid="footer-guide" className="text-amber-200">Test guide</Link>
-            <Link href="/login" data-testid="footer-login" className="text-amber-200">Log in</Link>
-          </nav>
-          <p className="mt-6 text-xs text-indigo-200">© 2026 TestAIdemo. Captcha-free on purpose.</p>
         </div>
       </div>
     </footer>
