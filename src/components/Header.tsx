@@ -105,48 +105,50 @@ export function Header({ locked = false }: { locked?: boolean }) {
               Log in
             </Link>
           )}
-          <button
-            type="button"
-            data-testid="mobile-menu-toggle"
-            className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-white hover:bg-white/15"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setMobileOpen((value) => !value)}
-          >
-            Menu
-          </button>
+          <div className="relative">
+            <button
+              type="button"
+              data-testid="mobile-menu-toggle"
+              className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-white hover:bg-white/15"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMobileOpen((value) => !value)}
+            >
+              Menu
+            </button>
+            {mobileOpen ? (
+              <nav id="mobile-navigation" aria-label="Mobile" data-testid="mobile-nav" className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-indigo-100 bg-white p-2 text-zinc-900 shadow-lg">
+                {NAV.map((item) => (
+                  <Link
+                    key={item.testId}
+                    href={item.href}
+                    data-testid={item.testId.replace('nav-', 'mobile-nav-')}
+                    className="block rounded-lg px-3 py-2 text-sm font-semibold text-zinc-800 hover:bg-indigo-50"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <Link href="/catalog?category=electronics" data-testid="mobile-nav-electronics" className="block rounded-lg px-3 py-2 text-sm font-semibold text-sky-700 hover:bg-sky-50" onClick={() => setMobileOpen(false)}>
+                  Electronics
+                </Link>
+                <Link href="/catalog?category=apparel" data-testid="mobile-nav-apparel" className="block rounded-lg px-3 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50" onClick={() => setMobileOpen(false)}>
+                  Apparel
+                </Link>
+                <Link href="/catalog?category=books" data-testid="mobile-nav-books" className="block rounded-lg px-3 py-2 text-sm font-semibold text-amber-700 hover:bg-amber-50" onClick={() => setMobileOpen(false)}>
+                  Books
+                </Link>
+                <button type="button" data-testid="mobile-support-open" className="block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-zinc-800 hover:bg-indigo-50" onClick={() => { setMobileOpen(false); openSupport(); }}>
+                  Support
+                </button>
+                <p data-testid="mobile-persona-badge" className="px-3 py-2 text-xs font-semibold text-indigo-800 sm:hidden">
+                  {ready ? (session ? `Persona · ${session.username}` : 'Persona · guest') : 'Persona · …'}
+                </p>
+              </nav>
+            ) : null}
+          </div>
         </div>
       </div>
-      {mobileOpen ? (
-        <nav id="mobile-navigation" aria-label="Mobile" data-testid="mobile-nav" className="space-y-1 border-t border-white/20 bg-indigo-950/50 px-4 py-3">
-          {NAV.map((item) => (
-            <Link
-              key={item.testId}
-              href={item.href}
-              data-testid={item.testId.replace('nav-', 'mobile-nav-')}
-              className="block rounded-lg px-3 py-2 text-sm font-semibold text-white hover:bg-white/15"
-              onClick={() => setMobileOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link href="/catalog?category=electronics" data-testid="mobile-nav-electronics" className="block rounded-lg px-3 py-2 text-sm text-sky-100" onClick={() => setMobileOpen(false)}>
-            Electronics
-          </Link>
-          <Link href="/catalog?category=apparel" data-testid="mobile-nav-apparel" className="block rounded-lg px-3 py-2 text-sm text-rose-100" onClick={() => setMobileOpen(false)}>
-            Apparel
-          </Link>
-          <Link href="/catalog?category=books" data-testid="mobile-nav-books" className="block rounded-lg px-3 py-2 text-sm text-amber-100" onClick={() => setMobileOpen(false)}>
-            Books
-          </Link>
-          <button type="button" data-testid="mobile-support-open" className="block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-white" onClick={() => { setMobileOpen(false); openSupport(); }}>
-            Support
-          </button>
-          <p data-testid="mobile-persona-badge" className="px-3 py-2 text-xs font-semibold text-indigo-800 sm:hidden">
-            {ready ? (session ? `Persona · ${session.username}` : 'Persona · guest') : 'Persona · …'}
-          </p>
-        </nav>
-      ) : null}
     </header>
   );
 }
