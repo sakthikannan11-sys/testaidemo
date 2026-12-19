@@ -29,7 +29,7 @@ Every persona uses the password `secret_sauce`.
 | `locked_out_user` | Correct password returns HTTP 403 and the banner "Sorry, this user has been locked out." No token is issued. |
 | `problem_user` | Product images 404 and cards, prices, and the cart button are intentionally misaligned. Token `ta_problem_user`. |
 | `performance_glitch_user` | Adds 3000ms to mock API calls and shows `page-loading-indicator` for 3000ms on each navigation. Token `ta_performance_glitch_user`. |
-| `admin_user` | Can increase or reduce stock on Inventory. Token `ta_admin_user`. Other personas can view stock but cannot change it. |
+| `admin_user` | The only persona that can open the Admin page and change stock. Token `ta_admin_user`. |
 
 A wrong password for any username, including `locked_out_user`, returns HTTP 401 and "Username and password do not match."
 
@@ -145,7 +145,7 @@ Search is debounced 300ms. `filters-pending` has `data-pending="true"` until the
 
 `GET /api/products` accepts `search`, `category`, `categories` (comma-separated), `minPrice`, `maxPrice`, `sort`, `page`, `pageSize`, and `limit`. Omit `page` to return every match. The admin table asks for `page` and `pageSize=5`.
 
-`admin_user` changes stock from Inventory. Each row has an amount (default `1`) between **−** and **+**. **+** adds stock and **−** subtracts it. Stock cannot go below 0. Catalog, product pages, and checkout read the updated count. **Reset** restores the seed stock in the table above.
+Only `admin_user` can open `/admin/inventory`. Guests are sent to login. Any other persona is sent to the catalog. The menu label is **Admin**, and that link is hidden for everyone else. Each row has an amount (default `1`) between **−** and **+**. **+** adds stock and **−** subtracts it. Stock cannot go below 0. Catalog, product pages, and checkout read the updated count. **Reset** restores the seed stock in the table above.
 
 ### `PATCH /api/admin/inventory`
 
@@ -289,7 +289,7 @@ Naming convention:
 | --- | --- |
 | `skip-to-content` | Skip link |
 | `logo` | Home |
-| `nav-catalog`, `nav-orders`, `nav-wishlist`, `nav-guide`, `nav-admin` | Desktop links |
+| `nav-catalog`, `nav-orders`, `nav-wishlist`, `nav-guide`, `nav-admin` | Desktop links. `nav-admin` reads Admin and is present only for `admin_user` |
 | `wishlist-count` | Count inside the wishlist link |
 | `shop-menu`, `shop-menu-button`, `shop-menu-dropdown` | Hover or click to open |
 | `shop-menu-all`, `shop-menu-electronics`, `shop-menu-apparel`, `shop-menu-books` | |
@@ -360,7 +360,7 @@ Naming convention:
 | Test id | Notes |
 | --- | --- |
 | `login-loading`, `login-form`, `login-username`, `login-password`, `login-submit` | |
-| `login-password-hint`, `login-error-banner`, `login-redirect-note` | |
+| `login-password-hint`, `login-admin-credentials`, `login-error-banner`, `login-redirect-note` | Admin line is `Admin username: admin_user` | |
 | `orders-empty`, `orders-list`, `orders-invoice-error` | |
 | `order-row-{id}`, `order-link-{id}`, `order-total-{id}`, `order-invoice-{id}` | |
 | `order-detail`, `order-detail-id`, `order-detail-status`, `order-detail-item-{slug}`, `order-detail-total` | |
@@ -372,7 +372,7 @@ Naming convention:
 | `inventory-loading`, `inventory-error`, `inventory-retry`, `inventory-empty` | |
 | `inventory-table`, `inventory-select-page`, `inventory-sort-name`, `inventory-sort-price` | Select-all applies to the current page |
 | `inventory-row-{slug}`, `inventory-checkbox-{slug}`, `inventory-flag-{slug}` | Row `data-selected`; flag text is `Flagged` or `Not flagged` |
-| `inventory-admin-note`, `inventory-admin-login` | Login link is shown unless the persona is `admin_user` |
+| `inventory-admin-note` | Shown on the Admin page after `admin_user` signs in |
 | `inventory-stock-{slug}` | `data-stock` is the current count |
 | `inventory-delta-{slug}`, `inventory-increase-{slug}`, `inventory-decrease-{slug}` | Shown only for `admin_user`. Buttons are `+` and `−`. Amount defaults to `1` |
 | `inventory-stock-notice`, `inventory-adjust-error` | Success or validation message after a stock change |

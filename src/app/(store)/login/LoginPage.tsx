@@ -29,6 +29,10 @@ function LoginForm() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const quickLogins = [
+    ...PERSONAS.filter((persona) => persona.username === 'admin_user'),
+    ...PERSONAS.filter((persona) => persona.username !== 'admin_user'),
+  ];
 
   async function signIn(nextUsername: string, nextPassword: string) {
     setPending(true);
@@ -76,6 +80,9 @@ function LoginForm() {
           <p data-testid="login-password-hint" className="text-sm text-zinc-600">
             Password for every persona: <span className="font-mono font-semibold">{DEMO_PASSWORD}</span>
           </p>
+          <p data-testid="login-admin-credentials" className="text-sm text-zinc-600">
+            Admin username: <span className="font-mono font-semibold">admin_user</span>
+          </p>
           <button id={domId('login-submit')} type="submit" data-testid="login-submit" className={buttonPrimary} disabled={pending}>
             {pending ? 'Signing in…' : 'Sign in'}
           </button>
@@ -83,7 +90,7 @@ function LoginForm() {
       </section>
       <section aria-label="Quick login" className="space-y-3">
         <h2 className="text-lg font-semibold">Quick login</h2>
-        {PERSONAS.map((persona) => (
+        {quickLogins.map((persona) => (
           <button
             key={persona.username}
             type="button"

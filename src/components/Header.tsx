@@ -15,7 +15,7 @@ const NAV = [
   { href: '/orders', testId: 'nav-orders', label: 'Orders' },
   { href: '/wishlist', testId: 'nav-wishlist', label: 'Wishlist', count: true },
   { href: '/guide', testId: 'nav-guide', label: 'Guide' },
-  { href: '/admin/inventory', testId: 'nav-admin', label: 'Inventory' },
+  { href: '/admin/inventory', testId: 'nav-admin', label: 'Admin' },
 ];
 
 export function Header({ locked = false }: { locked?: boolean }) {
@@ -27,6 +27,8 @@ export function Header({ locked = false }: { locked?: boolean }) {
   const menuRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | null>(null);
   const stable = qa.ready && !qa.dynamicIds && qa.latencyMs === 0 && !qa.randomErrors;
+  const isAdmin = ready && session?.username === 'admin_user';
+  const mobileNav = NAV.filter((item) => item.testId !== 'nav-admin' || isAdmin);
 
   const cancelMenuClose = () => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
@@ -72,9 +74,11 @@ export function Header({ locked = false }: { locked?: boolean }) {
           <Link href="/guide" data-testid="nav-guide" className="rounded-lg px-3 py-2 text-sm font-semibold text-white/95 hover:bg-white/15">
             Guide
           </Link>
-          <Link href="/admin/inventory" data-testid="nav-admin" className="rounded-lg px-3 py-2 text-sm font-semibold text-white/95 hover:bg-white/15">
-            Inventory
-          </Link>
+          {isAdmin ? (
+            <Link href="/admin/inventory" data-testid="nav-admin" className="rounded-lg px-3 py-2 text-sm font-semibold text-white/95 hover:bg-white/15">
+              Admin
+            </Link>
+          ) : null}
         </nav>
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           <span
@@ -155,7 +159,7 @@ export function Header({ locked = false }: { locked?: boolean }) {
                 className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-indigo-100 bg-white p-2 text-zinc-900 shadow-lg"
                 onMouseEnter={cancelMenuClose}
               >
-                {NAV.map((item) => (
+                {mobileNav.map((item) => (
                   <Link
                     key={item.testId}
                     href={item.href}

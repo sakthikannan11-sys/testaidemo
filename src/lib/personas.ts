@@ -50,7 +50,7 @@ export const PERSONAS: PersonaProfile[] = [
   {
     username: 'admin_user',
     label: 'Admin user',
-    summary: 'Can increase or reduce product stock from Inventory.',
+    summary: 'Opens the Admin page and can increase or reduce stock.',
     password: DEMO_PASSWORD,
     displayName: 'Admin User',
   },

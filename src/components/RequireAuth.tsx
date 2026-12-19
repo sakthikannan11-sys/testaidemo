@@ -20,3 +20,25 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
 
   return children;
 }
+
+export function RequireAdmin({ children }: { children: React.ReactNode }) {
+  const { ready, session } = useAppState();
+  const router = useRouter();
+  const pathname = usePathname();
+  const isAdmin = session?.username === 'admin_user';
+
+  useEffect(() => {
+    if (!ready) return;
+    if (!session) {
+      router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+      return;
+    }
+    if (!isAdmin) router.replace('/catalog');
+  }, [ready, session, isAdmin, pathname, router]);
+
+  if (!ready || !isAdmin) {
+    return <p data-testid="auth-loading">Loading session…</p>;
+  }
+
+  return children;
+}

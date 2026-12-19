@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { Banner } from '@/components/Fields';
 import { buttonSecondary, cardClass, inputClass } from '@/lib/classes';
 import { ApiError } from '@/lib/api-client';
@@ -19,8 +18,7 @@ export default function InventoryPage() {
   usePageTitle('Inventory');
   const { fetchJson } = useApi();
   const { domId } = useQA();
-  const { session, flagged, flagMany, clearFlags } = useAppState();
-  const isAdmin = session?.username === 'admin_user';
+  const { flagged, flagMany, clearFlags } = useAppState();
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<SortOption>('name-asc');
@@ -117,18 +115,9 @@ export default function InventoryPage() {
       <div>
         <h1 className="text-3xl font-semibold">Inventory</h1>
         <p className="mt-2 text-sm text-zinc-600">Select rows on this page, then flag them. Selection does not carry the select-all box onto other pages.</p>
-        {isAdmin ? (
-          <p data-testid="inventory-admin-note" className="mt-2 text-sm text-zinc-600">
-            Signed in as admin. + adds stock and − subtracts it. The catalog and checkout use the new count.
-          </p>
-        ) : (
-          <p data-testid="inventory-admin-note" className="mt-2 text-sm text-zinc-600">
-            Stock changes are limited to <span className="font-mono">admin_user</span>.{' '}
-            <Link href="/login?next=/admin/inventory" data-testid="inventory-admin-login" className="font-semibold text-indigo-700 underline">
-              Sign in as admin
-            </Link>
-          </p>
-        )}
+        <p data-testid="inventory-admin-note" className="mt-2 text-sm text-zinc-600">
+          + adds stock and − subtracts it. The catalog and checkout use the new count.
+        </p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <input
@@ -186,7 +175,7 @@ export default function InventoryPage() {
                   </button>
                 </th>
                 <th className="px-3 py-3">Stock</th>
-                {isAdmin ? <th className="px-3 py-3">Adjust</th> : null}
+                <th className="px-3 py-3">Adjust</th>
                 <th className="px-3 py-3">Flag</th>
               </tr>
             </thead>
@@ -211,8 +200,7 @@ export default function InventoryPage() {
                     <td className="px-3 py-3" data-testid={`inventory-stock-${product.slug}`} data-stock={product.stock}>
                       {stockLabel(product.stock)}
                     </td>
-                    {isAdmin ? (
-                      <td className="px-3 py-3">
+                    <td className="px-3 py-3">
                         <div className="inline-flex items-center overflow-hidden rounded-lg border border-zinc-300 bg-white">
                           <button
                             type="button"
@@ -243,8 +231,7 @@ export default function InventoryPage() {
                             +
                           </button>
                         </div>
-                      </td>
-                    ) : null}
+                    </td>
                     <td className="px-3 py-3" data-testid={`inventory-flag-${product.slug}`}>
                       {flagged.includes(product.slug) ? 'Flagged' : 'Not flagged'}
                     </td>
