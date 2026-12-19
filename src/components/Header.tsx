@@ -15,7 +15,7 @@ const NAV = [
   { href: '/orders', testId: 'nav-orders', label: 'Orders' },
   { href: '/wishlist', testId: 'nav-wishlist', label: 'Wishlist', count: true },
   { href: '/guide', testId: 'nav-guide', label: 'Guide' },
-  { href: '/admin/inventory', testId: 'nav-admin', label: 'Admin' },
+  { href: '/admin/inventory', testId: 'nav-admin', label: 'Inventory' },
 ];
 
 export function Header({ locked = false }: { locked?: boolean }) {
@@ -73,7 +73,7 @@ export function Header({ locked = false }: { locked?: boolean }) {
             Guide
           </Link>
           <Link href="/admin/inventory" data-testid="nav-admin" className="rounded-lg px-3 py-2 text-sm font-semibold text-white/95 hover:bg-white/15">
-            Admin
+            Inventory
           </Link>
         </nav>
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
