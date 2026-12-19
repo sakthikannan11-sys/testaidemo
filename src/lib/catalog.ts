@@ -55,13 +55,13 @@ export function parseCatalogQuery(params: URLSearchParams): CatalogQuery {
   };
 }
 
-export function queryCatalog(query: CatalogQuery): CatalogResult {
+export function queryCatalog(query: CatalogQuery, source: readonly Product[] = PRODUCTS): CatalogResult {
   const search = (query.search ?? '').trim().toLowerCase();
   const minCents = Math.round(Math.max(0, query.minPrice ?? 0) * 100);
   const maxCents = Math.round((query.maxPrice ?? MAX_PRICE_DOLLARS) * 100);
   const categories = query.categories ?? [];
 
-  let items = PRODUCTS.filter((product) => {
+  let items = source.filter((product) => {
     const matchesCategory = categories.length === 0 || categories.includes(product.category);
     const matchesPrice = product.priceCents >= minCents && product.priceCents <= maxCents;
     const haystack = `${product.title} ${product.description} ${product.category} ${product.sku}`.toLowerCase();
@@ -75,7 +75,7 @@ export function queryCatalog(query: CatalogQuery): CatalogResult {
     if (sort === 'price-desc') return b.priceCents - a.priceCents || a.title.localeCompare(b.title);
     if (sort === 'name-asc') return a.title.localeCompare(b.title);
     if (sort === 'name-desc') return b.title.localeCompare(a.title);
-    return PRODUCTS.findIndex((product) => product.slug === a.slug) - PRODUCTS.findIndex((product) => product.slug === b.slug);
+    return source.findIndex((product) => product.slug === a.slug) - source.findIndex((product) => product.slug === b.slug);
   });
 
   const total = items.length;
@@ -89,7 +89,7 @@ export function queryCatalog(query: CatalogQuery): CatalogResult {
   }
 
   if (query.limit) {
-    const limit = Math.min(PRODUCTS.length, Math.max(1, query.limit));
+    const limit = Math.min(source.length, Math.max(1, query.limit));
     return { products: items.slice(0, limit), total, page: 1, pageSize: limit, pageCount: 1 };
   }
 

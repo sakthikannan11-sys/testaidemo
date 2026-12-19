@@ -1,4 +1,4 @@
-import { getProduct } from '@/lib/products';
+import { getLiveProduct } from '@/server/stock';
 import { calculateTotals, normalizePromo, promoError } from '@/lib/pricing';
 import type { Order, PaymentDetails, ShippingAddress } from '@/lib/types';
 import { cardBrand, digitsOnly, normalizeShipping, validatePayment, validateShipping } from '@/lib/validate';
@@ -30,7 +30,7 @@ export function buildOrder(payload: unknown, username: string): { ok: true; orde
     if (!isRecord(item) || typeof item.slug !== 'string' || typeof item.quantity !== 'number' || !Number.isInteger(item.quantity) || item.quantity < 1) {
       return fail(400, 'Each item quantity must be a whole number of at least 1.', 'INVALID_QUANTITY');
     }
-    if (!getProduct(item.slug)) return fail(400, `Unknown product: ${item.slug}`, 'UNKNOWN_PRODUCT');
+    if (!getLiveProduct(item.slug)) return fail(400, `Unknown product: ${item.slug}`, 'UNKNOWN_PRODUCT');
     quantities.set(item.slug, (quantities.get(item.slug) ?? 0) + item.quantity);
   }
 
@@ -53,7 +53,7 @@ export function buildOrder(payload: unknown, username: string): { ok: true; orde
   }
 
   const lines = [...quantities.entries()].map(([slug, quantity]) => ({
-    product: getProduct(slug)!,
+    product: getLiveProduct(slug)!,
     quantity,
   }));
 

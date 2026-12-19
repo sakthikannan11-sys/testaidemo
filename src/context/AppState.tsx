@@ -139,7 +139,11 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       resetApp: () => {
         localStorage.removeItem(STATE_STORAGE_KEY);
         localStorage.removeItem(QA_STORAGE_KEY);
-        window.location.assign('/');
+        const resetStock = fetch('/api/admin/inventory/reset', { method: 'POST', keepalive: true }).catch(() => undefined);
+        const timeout = new Promise((resolve) => window.setTimeout(resolve, 1500));
+        void Promise.race([resetStock, timeout]).finally(() => {
+          window.location.assign('/');
+        });
       },
       addToCart: (product, quantity = 1) => {
         if (product.stock <= 0) return { ok: false, error: `${product.title} is out of stock.` };

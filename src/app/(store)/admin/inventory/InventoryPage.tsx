@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { Banner } from '@/components/Fields';
 import { buttonSecondary, cardClass, inputClass } from '@/lib/classes';
 import { ApiError } from '@/lib/api-client';
@@ -18,7 +19,8 @@ export default function InventoryPage() {
   usePageTitle('Inventory');
   const { fetchJson } = useApi();
   const { domId } = useQA();
-  const { flagged, flagMany, clearFlags } = useAppState();
+  const { session, flagged, flagMany, clearFlags } = useAppState();
+  const isAdmin = session?.username === 'admin_user';
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<SortOption>('name-asc');
@@ -30,6 +32,10 @@ export default function InventoryPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
+  const [deltas, setDeltas] = useState<Record<string, string>>({});
+  const [adjusting, setAdjusting] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [adjustError, setAdjustError] = useState<string | null>(null);
 
   useEffect(() => {
     const timeout = window.setTimeout(() => setSearch(searchInput), SEARCH_DEBOUNCE_MS);
@@ -80,11 +86,49 @@ export default function InventoryPage() {
     });
   }
 
+  async function adjustStock(product: Product, direction: 1 | -1) {
+    const raw = (deltas[product.slug] ?? '1').trim();
+    const amount = Number(raw);
+    if (!/^\d+$/.test(raw) || !Number.isInteger(amount) || amount < 1) {
+      setNotice(null);
+      setAdjustError('Enter a whole number of at least 1.');
+      return;
+    }
+    setAdjusting(product.slug);
+    setAdjustError(null);
+    setNotice(null);
+    try {
+      const data = await fetchJson<{ product: Product; stock: number }>('/api/admin/inventory', {
+        method: 'PATCH',
+        body: JSON.stringify({ slug: product.slug, delta: direction * amount }),
+      });
+      setProducts((current) => current.map((item) => (item.slug === product.slug ? data.product : item)));
+      const verb = direction > 0 ? 'Increased' : 'Reduced';
+      setNotice(`${verb} ${product.title} to ${data.stock}.`);
+    } catch (caught) {
+      setAdjustError(caught instanceof ApiError ? caught.message : 'Stock could not be updated.');
+    } finally {
+      setAdjusting(null);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-semibold">Inventory</h1>
         <p className="mt-2 text-sm text-zinc-600">Select rows on this page, then flag them. Selection does not carry the select-all box onto other pages.</p>
+        {isAdmin ? (
+          <p data-testid="inventory-admin-note" className="mt-2 text-sm text-zinc-600">
+            Signed in as admin. + adds stock and − subtracts it. The catalog and checkout use the new count.
+          </p>
+        ) : (
+          <p data-testid="inventory-admin-note" className="mt-2 text-sm text-zinc-600">
+            Stock changes are limited to <span className="font-mono">admin_user</span>.{' '}
+            <Link href="/login?next=/admin/inventory" data-testid="inventory-admin-login" className="font-semibold text-indigo-700 underline">
+              Sign in as admin
+            </Link>
+          </p>
+        )}
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <input
@@ -111,6 +155,8 @@ export default function InventoryPage() {
         </button>
       </div>
       {loading ? <p data-testid="inventory-loading">Loading inventory…</p> : null}
+      {notice ? <Banner testId="inventory-stock-notice" tone="success">{notice}</Banner> : null}
+      {adjustError ? <Banner testId="inventory-adjust-error" tone="error">{adjustError}</Banner> : null}
       {error ? (
         <Banner testId="inventory-error" tone="error">
           {error}
@@ -140,6 +186,7 @@ export default function InventoryPage() {
                   </button>
                 </th>
                 <th className="px-3 py-3">Stock</th>
+                {isAdmin ? <th className="px-3 py-3">Adjust</th> : null}
                 <th className="px-3 py-3">Flag</th>
               </tr>
             </thead>
@@ -161,7 +208,43 @@ export default function InventoryPage() {
                     <td className="px-3 py-3 font-medium">{product.title}</td>
                     <td className="px-3 py-3">{categoryLabel(product.category)}</td>
                     <td className="px-3 py-3">{formatCurrency(product.priceCents)}</td>
-                    <td className="px-3 py-3">{stockLabel(product.stock)}</td>
+                    <td className="px-3 py-3" data-testid={`inventory-stock-${product.slug}`} data-stock={product.stock}>
+                      {stockLabel(product.stock)}
+                    </td>
+                    {isAdmin ? (
+                      <td className="px-3 py-3">
+                        <div className="inline-flex items-center overflow-hidden rounded-lg border border-zinc-300 bg-white">
+                          <button
+                            type="button"
+                            data-testid={`inventory-decrease-${product.slug}`}
+                            aria-label={`Reduce stock for ${product.title}`}
+                            className="px-2.5 py-1 text-base font-semibold text-red-700 hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            disabled={adjusting === product.slug || product.stock <= 0}
+                            onClick={() => void adjustStock(product, -1)}
+                          >
+                            −
+                          </button>
+                          <input
+                            data-testid={`inventory-delta-${product.slug}`}
+                            aria-label={`Amount to add or remove for ${product.title}`}
+                            inputMode="numeric"
+                            value={deltas[product.slug] ?? '1'}
+                            onChange={(event) => setDeltas((current) => ({ ...current, [product.slug]: event.target.value }))}
+                            className="w-12 border-x border-zinc-300 px-1 py-1 text-center text-sm outline-none focus:bg-indigo-50"
+                          />
+                          <button
+                            type="button"
+                            data-testid={`inventory-increase-${product.slug}`}
+                            aria-label={`Increase stock for ${product.title}`}
+                            className="px-2.5 py-1 text-base font-semibold text-zinc-900 hover:bg-zinc-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            disabled={adjusting === product.slug}
+                            onClick={() => void adjustStock(product, 1)}
+                          >
+                            +
+                          </button>
+                        </div>
+                      </td>
+                    ) : null}
                     <td className="px-3 py-3" data-testid={`inventory-flag-${product.slug}`}>
                       {flagged.includes(product.slug) ? 'Flagged' : 'Not flagged'}
                     </td>

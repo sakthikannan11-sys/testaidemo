@@ -5,6 +5,7 @@ export const PERSONA_USERNAMES = [
   'locked_out_user',
   'problem_user',
   'performance_glitch_user',
+  'admin_user',
 ] as const;
 
 export type Persona = (typeof PERSONA_USERNAMES)[number];
@@ -45,6 +46,13 @@ export const PERSONAS: PersonaProfile[] = [
     summary: 'Adds a 3 second delay to API calls and page loads.',
     password: DEMO_PASSWORD,
     displayName: 'Performance Glitch User',
+  },
+  {
+    username: 'admin_user',
+    label: 'Admin user',
+    summary: 'Can increase or reduce product stock from Inventory.',
+    password: DEMO_PASSWORD,
+    displayName: 'Admin User',
   },
 ];
 

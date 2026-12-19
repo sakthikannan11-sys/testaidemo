@@ -15,3 +15,14 @@ export function requireUser(
   }
   return { ok: true, username };
 }
+
+export function requireAdmin(
+  request: Request,
+): { ok: true; username: Persona } | { ok: false; status: number; body: { error: string; code: string } } {
+  const user = requireUser(request);
+  if (!user.ok) return user;
+  if (user.username !== 'admin_user') {
+    return { ok: false, status: 403, body: { error: 'Only admin_user can change stock.', code: 'FORBIDDEN' } };
+  }
+  return user;
+}

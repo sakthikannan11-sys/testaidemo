@@ -17,7 +17,7 @@ npm run dev
 
 Node.js 20 or newer is required. No environment variables are required. The local server listens on port 3000. Use the live demo above when you do not need a local copy.
 
-Click **Reset** in the header (`data-testid="reset-app-state-btn"`) between suites. It clears the session, cart, wishlist, orders, inventory flags, and QA toggles, then reloads the home page. Wait until `document.body.dataset.appReady === "true"` before asserting cart or persona state.
+Click **Reset** in the header (`data-testid="reset-app-state-btn"`) between suites. It clears the session, cart, wishlist, orders, inventory flags, and QA toggles, restores catalog stock to the seed counts, then reloads the home page. Wait until `document.body.dataset.appReady === "true"` before asserting cart or persona state.
 
 ## Test credentials
 
@@ -29,6 +29,7 @@ Every persona uses the password `secret_sauce`.
 | `locked_out_user` | Correct password returns HTTP 403 and the banner "Sorry, this user has been locked out." No token is issued. |
 | `problem_user` | Product images 404 and cards, prices, and the cart button are intentionally misaligned. Token `ta_problem_user`. |
 | `performance_glitch_user` | Adds 3000ms to mock API calls and shows `page-loading-indicator` for 3000ms on each navigation. Token `ta_performance_glitch_user`. |
+| `admin_user` | Can increase or reduce stock on Inventory. Token `ta_admin_user`. Other personas can view stock but cannot change it. |
 
 A wrong password for any username, including `locked_out_user`, returns HTTP 401 and "Username and password do not match."
 
@@ -38,6 +39,7 @@ Quick-login buttons submit immediately:
 - `quick-login-locked_out_user`
 - `quick-login-problem_user`
 - `quick-login-performance_glitch_user`
+- `quick-login-admin_user`
 
 `GET /api/personas` returns the same usernames, summaries, and tokens.
 
@@ -142,6 +144,28 @@ Stock text is `Out of stock`, `Low stock · {n} left` when 1–5 remain, or `{n}
 Search is debounced 300ms. `filters-pending` has `data-pending="true"` until the debounced request is sent. Sort values are `featured`, `price-asc`, `price-desc`, and `name-asc`. Price inputs are whole dollars from 0 to 300, inclusive. Deep link one category with `/catalog?category=electronics`.
 
 `GET /api/products` accepts `search`, `category`, `categories` (comma-separated), `minPrice`, `maxPrice`, `sort`, `page`, `pageSize`, and `limit`. Omit `page` to return every match. The admin table asks for `page` and `pageSize=5`.
+
+`admin_user` changes stock from Inventory. Each row has an amount (default `1`) between **−** and **+**. **+** adds stock and **−** subtracts it. Stock cannot go below 0. Catalog, product pages, and checkout read the updated count. **Reset** restores the seed stock in the table above.
+
+### `PATCH /api/admin/inventory`
+
+Requires `Authorization: Bearer ta_admin_user`.
+
+```json
+{ "slug": "wireless-headphones", "delta": 2 }
+```
+
+`delta` is a non-zero integer. A positive value adds stock and a negative value removes it. Success is HTTP 200 with `{ "product": {}, "previous": 42, "stock": 44 }`.
+
+| Status | Code | When |
+| --- | --- | --- |
+| 401 | `UNAUTHORIZED` | Missing or unknown token |
+| 403 | `FORBIDDEN` | Signed in as someone other than `admin_user` |
+| 400 | `INVALID_ADJUSTMENT` | Missing slug or delta |
+| 400 | `INVALID_DELTA` | Delta is zero or not a whole number |
+| 404 | `NOT_FOUND` | Unknown slug |
+| 409 | `STOCK_BELOW_ZERO` | The change would make stock negative |
+| 409 | `STOCK_ABOVE_MAX` | Stock would go above 100000 |
 
 ## Browser state
 
@@ -348,6 +372,10 @@ Naming convention:
 | `inventory-loading`, `inventory-error`, `inventory-retry`, `inventory-empty` | |
 | `inventory-table`, `inventory-select-page`, `inventory-sort-name`, `inventory-sort-price` | Select-all applies to the current page |
 | `inventory-row-{slug}`, `inventory-checkbox-{slug}`, `inventory-flag-{slug}` | Row `data-selected`; flag text is `Flagged` or `Not flagged` |
+| `inventory-admin-note`, `inventory-admin-login` | Login link is shown unless the persona is `admin_user` |
+| `inventory-stock-{slug}` | `data-stock` is the current count |
+| `inventory-delta-{slug}`, `inventory-increase-{slug}`, `inventory-decrease-{slug}` | Shown only for `admin_user`. Buttons are `+` and `−`. Amount defaults to `1` |
+| `inventory-stock-notice`, `inventory-adjust-error` | Success or validation message after a stock change |
 | `inventory-prev`, `inventory-next`, `inventory-page`, `inventory-page-{n}` | Page text is `Page 1 of 4` |
 | `qa-backdrop`, `qa-panel`, `qa-panel-title`, `qa-panel-close` | |
 | `qa-dynamic-ids-toggle`, `qa-id-seed`, `qa-shuffle-ids` | |
