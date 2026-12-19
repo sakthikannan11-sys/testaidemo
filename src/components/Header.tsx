@@ -108,7 +108,7 @@ export function Header({ locked = false }: { locked?: boolean }) {
           <button
             type="button"
             data-testid="mobile-menu-toggle"
-            className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-white lg:hidden"
+            className="shrink-0 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-semibold text-white hover:bg-white/15"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileOpen((value) => !value)}
@@ -118,7 +118,7 @@ export function Header({ locked = false }: { locked?: boolean }) {
         </div>
       </div>
       {mobileOpen ? (
-        <nav id="mobile-navigation" aria-label="Mobile" data-testid="mobile-nav" className="space-y-1 border-t border-white/20 bg-indigo-800/40 px-4 py-3 lg:hidden">
+        <nav id="mobile-navigation" aria-label="Mobile" data-testid="mobile-nav" className="space-y-1 border-t border-white/20 bg-indigo-950/50 px-4 py-3">
           {NAV.map((item) => (
             <Link
               key={item.testId}
