@@ -45,6 +45,8 @@ function CatalogBrowser() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
+  const [suggestions, setSuggestions] = useState<Product[]>([]);
+  const [suggestionsOpen, setSuggestionsOpen] = useState(false);
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
@@ -52,6 +54,33 @@ function CatalogBrowser() {
     }, SEARCH_DEBOUNCE_MS);
     return () => window.clearTimeout(timeout);
   }, [searchInput, minPrice, maxPrice]);
+
+  useEffect(() => {
+    const term = searchInput.trim();
+    if (!term) {
+      setSuggestions([]);
+      setSuggestionsOpen(false);
+      return;
+    }
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => {
+      const params = new URLSearchParams({ search: term, limit: '8' });
+      fetchJson<{ products: Product[] }>(`/api/products?${params}`, { signal: controller.signal, auth: false })
+        .then((data) => {
+          setSuggestions(data.products);
+          setSuggestionsOpen(data.products.length > 0);
+        })
+        .catch((caught) => {
+          if (controller.signal.aborted || (caught instanceof DOMException && caught.name === 'AbortError')) return;
+          setSuggestions([]);
+          setSuggestionsOpen(false);
+        });
+    }, SEARCH_DEBOUNCE_MS);
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [searchInput, fetchJson]);
 
   useEffect(() => {
     if (appliedParam.current === categoryParam) return;
@@ -115,17 +144,56 @@ function CatalogBrowser() {
       </div>
       <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
         <form data-testid="filters-form" className={`${cardClass} h-fit space-y-5 p-4`} onSubmit={(event) => event.preventDefault()}>
-          <div>
+          <div className="relative">
             <label htmlFor={domId('search-input')} className={labelClass}>Search</label>
             <input
               id={domId('search-input')}
               data-testid="search-input"
               type="search"
               value={searchInput}
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={suggestionsOpen}
+              aria-controls={domId('search-suggestions')}
               onChange={(event) => setSearchInput(event.target.value)}
+              onFocus={() => {
+                if (suggestions.length > 0) setSuggestionsOpen(true);
+              }}
+              onBlur={() => {
+                window.setTimeout(() => setSuggestionsOpen(false), 150);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') setSuggestionsOpen(false);
+              }}
               placeholder="Search products"
               className={inputClass}
             />
+            {suggestionsOpen ? (
+              <ul
+                id={domId('search-suggestions')}
+                data-testid="search-suggestions"
+                role="listbox"
+                className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-zinc-200 bg-white py-1 shadow-lg"
+              >
+                {suggestions.map((product) => (
+                  <li key={product.slug} role="presentation">
+                    <button
+                      type="button"
+                      role="option"
+                      data-testid={`search-suggestion-${product.slug}`}
+                      className="block w-full px-3 py-2 text-left text-sm text-zinc-900 hover:bg-indigo-50"
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={() => {
+                        setSearchInput(product.title);
+                        setSuggestionsOpen(false);
+                      }}
+                    >
+                      {product.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
           <fieldset>
             <legend className="mb-2 text-sm font-medium text-zinc-800">Category</legend>
