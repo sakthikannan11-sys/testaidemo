@@ -360,16 +360,7 @@ Naming convention:
 | `health-status`, `health-refresh`, `health-error` | |
 | `not-found`, `not-found-home`, `app-error`, `app-error-reset` | |
 
-### Shadow DOM and iframe
-
-The newsletter in the footer is mounted on `newsletter-shadow-host` / `shadow-host`. Inside the open shadow root:
-
-- `shadow-newsletter-form`
-- `shadow-newsletter-email`
-- `shadow-newsletter-submit`
-- `shadow-newsletter-message` — `Enter a valid email address.` or `Subscribed you@example.com`
-
-A valid submit also mirrors the address to `newsletter-subscribed-echo` in the light DOM.
+### Iframe
 
 `promo-iframe` loads `/widgets/promo`. Inside that frame:
 

@@ -56,7 +56,7 @@ export default function GuidePage() {
           <li>Wait until <span className="font-mono">document.body.dataset.appReady === &quot;true&quot;</span> before reading the cart or persona.</li>
           <li>Product controls use the slug, for example <span className="font-mono">add-to-cart-btn-wireless-headphones</span>.</li>
           <li>Invalid fields expose <span className="font-mono">{'{testid}-error'}</span>.</li>
-          <li>The newsletter form is inside the shadow host <span className="font-mono">shadow-host</span>. The promo lives in the <span className="font-mono">promo-iframe</span>.</li>
+          <li>The promo lives in the <span className="font-mono">promo-iframe</span>.</li>
         </ul>
       </section>
 

@@ -63,7 +63,7 @@ export default function HomePage() {
         </article>
         <article data-testid="feature-chaos" className="rounded-2xl border border-rose-200 bg-rose-100 p-5 text-rose-950 shadow-sm">
           <h2 className="text-lg font-semibold">Chaos when you ask for it</h2>
-          <p className="mt-2 text-sm text-rose-900">Latency, random 500s, dynamic IDs, a shadow DOM form, and an iframe promo.</p>
+          <p className="mt-2 text-sm text-rose-900">Latency, random 500s, dynamic IDs, and an iframe promo.</p>
         </article>
       </section>
 

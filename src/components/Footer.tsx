@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { NewsletterShadow } from '@/components/NewsletterShadow';
 
 const linkClass = 'text-sm text-indigo-50 transition hover:text-amber-200';
 
@@ -23,14 +22,13 @@ export function Footer({ locked = false }: { locked?: boolean }) {
           <Link href="/wishlist" className={linkClass}>Wishlist</Link>
         </nav>
         <p className="mt-2 text-xs text-indigo-100">Mock payments only. Do not enter real card numbers.</p>
-        <div className="mt-3">
-          <NewsletterShadow />
-        </div>
-        <div className="mx-auto mt-3 flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-white/25 pt-3 text-xs text-indigo-100">
-          <p>© 2026 TestAIdemo. Built for testing purposes.</p>
-          <p>
-            Developed by <span className="font-medium text-amber-200">Sakthi kannan Annan Babu</span>
-          </p>
+        <div className="mt-3 w-full border-t border-white/25 pt-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-indigo-100">
+            <p>© 2026 TestAIdemo. Built for testing purposes.</p>
+            <p>
+              Developed by <span className="font-medium text-amber-200">Sakthi kannan Annan Babu</span>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
