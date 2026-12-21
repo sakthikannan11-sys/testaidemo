@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 
 test('standard user can discover a product and check out', async ({ page }) => {
   await page.getByTestId('nav-catalog').click();
-  await expect(page.getByTestId('results-count')).toHaveText('16 products');
+  await expect(page.getByTestId('results-count')).toHaveText('20 products');
 
   await page.getByTestId('search-input').fill('hoodie');
   await expect(page.getByTestId('filters-pending')).toHaveAttribute('data-pending', 'false');

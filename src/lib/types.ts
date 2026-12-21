@@ -1,4 +1,4 @@
-export const CATEGORIES = ['electronics', 'apparel', 'books'] as const;
+export const CATEGORIES = ['electronics', 'apparel', 'books', 'home-goods', 'sports'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 export const SORT_OPTIONS = ['featured', 'price-asc', 'price-desc', 'name-asc', 'name-desc'] as const;

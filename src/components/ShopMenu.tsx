@@ -11,6 +11,8 @@ const LINKS = [
   { href: '/catalog?category=electronics', testId: 'shop-menu-electronics', label: 'Electronics' },
   { href: '/catalog?category=apparel', testId: 'shop-menu-apparel', label: 'Apparel' },
   { href: '/catalog?category=books', testId: 'shop-menu-books', label: 'Books' },
+  { href: '/catalog?category=home-goods', testId: 'shop-menu-home-goods', label: 'Home goods' },
+  { href: '/catalog?category=sports', testId: 'shop-menu-sports', label: 'Sports' },
 ];
 
 export function ShopMenu() {

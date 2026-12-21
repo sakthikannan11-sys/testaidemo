@@ -118,7 +118,7 @@ The same item with `SAVE10`:
 
 ## Catalog
 
-Sixteen products. Slugs are the stable part of product test ids.
+Twenty products. Slugs are the stable part of product test ids.
 
 | Slug | Title | Price | Stock | Category |
 | --- | --- | --- | --- | --- |
@@ -138,6 +138,10 @@ Sixteen products. Slugs are the stable part of product test ids.
 | `playwright-in-practice` | Playwright in Practice | $39.00 | 19 | books |
 | `design-systems-handbook` | Design Systems Handbook | $36.00 | 3 | books |
 | `api-testing-patterns` | API Testing Patterns | $42.00 | 11 | books |
+| `ceramic-pour-over` | Kiln Ceramic Pour Over | $32.00 | 28 | home-goods |
+| `linen-throw` | Harbor Linen Throw | $78.00 | 16 | home-goods |
+| `trail-bottle` | Summit Trail Bottle | $34.00 | 45 | sports |
+| `studio-yoga-mat` | Studio Yoga Mat | $48.00 | 21 | sports |
 
 Stock text is `Out of stock`, `Low stock · {n} left` when 1–5 remain, or `{n} in stock`.
 
@@ -292,7 +296,7 @@ Naming convention:
 | `nav-catalog`, `nav-orders`, `nav-wishlist`, `nav-guide`, `nav-admin` | Desktop links. `nav-admin` reads Admin and is present only for `admin_user` |
 | `wishlist-count` | Count inside the wishlist link |
 | `shop-menu`, `shop-menu-button`, `shop-menu-dropdown` | Hover or click to open. Closes after 3 seconds, or sooner when the pointer leaves |
-| `shop-menu-all`, `shop-menu-electronics`, `shop-menu-apparel`, `shop-menu-books` | |
+| `shop-menu-all`, `shop-menu-electronics`, `shop-menu-apparel`, `shop-menu-books`, `shop-menu-home-goods`, `shop-menu-sports` | |
 | `persona-badge` | `data-loading` is `true` until ready |
 | `qa-status-badge` | See the badge strings above |
 | `qa-panel-toggle` | Accessible name: Open QA control panel |
@@ -302,7 +306,7 @@ Naming convention:
 | `nav-login`, `nav-logout` | |
 | `mobile-menu-toggle`, `mobile-nav` | |
 | `mobile-nav-catalog`, `mobile-nav-orders`, `mobile-nav-wishlist`, `mobile-nav-guide`, `mobile-nav-admin` | |
-| `mobile-nav-electronics`, `mobile-nav-apparel`, `mobile-nav-books`, `mobile-support-open` | |
+| `mobile-nav-electronics`, `mobile-nav-apparel`, `mobile-nav-books`, `mobile-nav-home-goods`, `mobile-nav-sports`, `mobile-support-open` | |
 | `toast` | `data-tone` is `success` or `error` |
 | `page-loading-indicator` | Performance glitch user only |
 | `footer`, `footer-catalog`, `footer-guide`, `footer-login` | |
@@ -316,11 +320,11 @@ Naming convention:
 | `feature-deterministic`, `feature-flows`, `feature-chaos` | |
 | `featured-loading`, `featured-error`, `featured-grid` | |
 | `filters-form`, `search-input`, `filters-pending` | |
-| `filter-category-electronics`, `filter-category-apparel`, `filter-category-books` | |
+| `filter-category-electronics`, `filter-category-apparel`, `filter-category-books`, `filter-category-home-goods`, `filter-category-sports` | |
 | `price-min`, `price-max`, `price-min-slider`, `price-max-slider`, `sort-select` | |
 | `clear-filters` | |
 | `catalog-loading`, `catalog-error-banner`, `catalog-retry-btn` | |
-| `results-count` | `16 products` or `1 product` |
+| `results-count` | `20 products` or `1 product` |
 | `catalog-empty`, `catalog-grid` | |
 | `product-card-{slug}` | `data-category`, `data-availability` |
 | `product-link-{slug}`, `product-image-{slug}`, `product-title-{slug}` | |

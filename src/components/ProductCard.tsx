@@ -6,7 +6,15 @@ import { useAppState } from '@/context/AppState';
 import { useOverlays } from '@/context/Overlays';
 import { buttonPrimary, buttonSecondary, cardClass } from '@/lib/classes';
 import { categoryLabel, formatCurrency, stockLabel } from '@/lib/format';
-import type { Product } from '@/lib/types';
+import type { Category, Product } from '@/lib/types';
+
+const CATEGORY_COLOR: Record<Category, string> = {
+  electronics: 'text-sky-700',
+  apparel: 'text-rose-700',
+  books: 'text-amber-700',
+  'home-goods': 'text-emerald-700',
+  sports: 'text-violet-700',
+};
 import { ProductImage } from '@/components/ProductImage';
 
 export function ProductCard({ product }: { product: Product }) {
@@ -35,7 +43,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </Link>
       <div className="flex flex-1 flex-col px-4 pb-4 pt-2">
-        <p data-testid={`product-category-${product.slug}`} className={`text-xs font-semibold uppercase tracking-wide ${product.category === 'electronics' ? 'text-sky-700' : product.category === 'apparel' ? 'text-rose-700' : 'text-amber-700'}`}>
+        <p data-testid={`product-category-${product.slug}`} className={`text-xs font-semibold uppercase tracking-wide ${CATEGORY_COLOR[product.category]}`}>
           {categoryLabel(product.category)}
         </p>
         <p

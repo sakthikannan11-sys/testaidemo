@@ -12,9 +12,9 @@ import { categoryLabel } from '@/lib/format';
 import { usePageTitle } from '@/lib/use-page-title';
 import { useApi } from '@/lib/use-api';
 import { useQA } from '@/context/QAContext';
-import type { Category, Product, SortOption } from '@/lib/types';
+import { CATEGORIES, type Category, type Product, type SortOption } from '@/lib/types';
 
-const CATEGORY_OPTIONS: Category[] = ['electronics', 'apparel', 'books'];
+const CATEGORY_OPTIONS: Category[] = [...CATEGORIES];
 const SORTS: { value: SortOption; label: string }[] = [
   { value: 'featured', label: 'Featured' },
   { value: 'price-asc', label: 'Price: Low to High' },
@@ -23,7 +23,7 @@ const SORTS: { value: SortOption; label: string }[] = [
 ];
 
 function isCategory(value: string | null): value is Category {
-  return value === 'electronics' || value === 'apparel' || value === 'books';
+  return !!value && (CATEGORIES as readonly string[]).includes(value);
 }
 
 function CatalogBrowser() {

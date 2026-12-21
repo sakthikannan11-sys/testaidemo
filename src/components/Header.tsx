@@ -179,6 +179,12 @@ export function Header({ locked = false }: { locked?: boolean }) {
                 <Link href="/catalog?category=books" data-testid="mobile-nav-books" className="block rounded-lg px-3 py-2 text-sm font-semibold text-amber-700 hover:bg-amber-50" onClick={() => setMobileOpen(false)}>
                   Books
                 </Link>
+                <Link href="/catalog?category=home-goods" data-testid="mobile-nav-home-goods" className="block rounded-lg px-3 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50" onClick={() => setMobileOpen(false)}>
+                  Home goods
+                </Link>
+                <Link href="/catalog?category=sports" data-testid="mobile-nav-sports" className="block rounded-lg px-3 py-2 text-sm font-semibold text-violet-700 hover:bg-violet-50" onClick={() => setMobileOpen(false)}>
+                  Sports
+                </Link>
                 <button type="button" data-testid="mobile-support-open" className="block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-zinc-800 hover:bg-indigo-50" onClick={() => { setMobileOpen(false); openSupport(); }}>
                   Support
                 </button>

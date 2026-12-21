@@ -34,5 +34,7 @@ export function categoryLabel(category: string): string {
   if (category === 'electronics') return 'Electronics';
   if (category === 'apparel') return 'Apparel';
   if (category === 'books') return 'Books';
+  if (category === 'home-goods') return 'Home goods';
+  if (category === 'sports') return 'Sports';
   return category;
 }

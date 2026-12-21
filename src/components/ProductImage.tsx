@@ -11,6 +11,26 @@ const BOOK_COVERS = new Set([
   'api-testing-patterns',
 ]);
 
+const PHOTO_SLUGS = new Set([
+  'wireless-headphones',
+  'mechanical-keyboard',
+  'smart-watch',
+  'hd-webcam',
+  'power-bank',
+  'bluetooth-speaker',
+  'wireless-mouse',
+  'usb-c-hub',
+  'merino-hoodie',
+  'canvas-tote',
+  'running-shoes',
+  'linen-shirt',
+  'ceramic-pour-over',
+  'linen-throw',
+  'trail-bottle',
+  'studio-yoga-mat',
+  ...BOOK_COVERS,
+]);
+
 function productPhoto(slug: string) {
   return BOOK_COVERS.has(slug) ? `/images/books/${slug}.jpg` : `/images/${slug}.jpg`;
 }
@@ -31,6 +51,19 @@ export function ProductImage({ product, frameClass = 'h-44' }: { product: Produc
         data-testid={`product-image-${product.slug}`}
         className={`${frameClass} w-full bg-zinc-100 object-cover`}
       />
+    );
+  }
+
+  if (!PHOTO_SLUGS.has(product.slug)) {
+    return (
+      <div
+        data-testid={`product-image-${product.slug}`}
+        aria-hidden="true"
+        className={`${frameClass} flex w-full items-end p-4 text-sm font-semibold text-white`}
+        style={{ backgroundColor: product.accent }}
+      >
+        {product.title}
+      </div>
     );
   }
 
