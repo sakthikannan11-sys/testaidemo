@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useQA } from '@/context/QAContext';
 
+const AUTO_CLOSE_MS = 3000;
+
 const LINKS = [
   { href: '/catalog', testId: 'shop-menu-all', label: 'All products' },
   { href: '/catalog?category=electronics', testId: 'shop-menu-electronics', label: 'Electronics' },
@@ -25,8 +27,11 @@ export function ShopMenu() {
   };
 
   const hide = () => {
-    if (pinned.current) return;
-    closeTimer.current = window.setTimeout(() => setOpen(false), 200);
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => {
+      pinned.current = false;
+      setOpen(false);
+    }, 200);
   };
 
   const togglePinned = () => {
@@ -38,6 +43,15 @@ export function ShopMenu() {
     pinned.current = true;
     setOpen(true);
   };
+
+  useEffect(() => {
+    if (!open) return;
+    const timer = window.setTimeout(() => {
+      pinned.current = false;
+      setOpen(false);
+    }, AUTO_CLOSE_MS);
+    return () => window.clearTimeout(timer);
+  }, [open]);
 
   useEffect(() => () => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
