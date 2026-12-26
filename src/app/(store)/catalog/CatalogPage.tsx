@@ -221,11 +221,11 @@ function CatalogBrowser() {
           </fieldset>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor={domId('price-min')} className={labelClass}>Min $</label>
+              <label htmlFor={domId('price-min')} className={labelClass}>Min ₹</label>
               <input id={domId('price-min')} data-testid="price-min" type="number" min={0} max={MAX_PRICE_DOLLARS} value={minPrice} className={inputClass} onChange={(event) => updateMin(Number(event.target.value))} />
             </div>
             <div>
-              <label htmlFor={domId('price-max')} className={labelClass}>Max $</label>
+              <label htmlFor={domId('price-max')} className={labelClass}>Max ₹</label>
               <input id={domId('price-max')} data-testid="price-max" type="number" min={0} max={MAX_PRICE_DOLLARS} value={maxPrice} className={inputClass} onChange={(event) => updateMax(Number(event.target.value))} />
             </div>
           </div>

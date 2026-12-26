@@ -92,10 +92,10 @@ Checkout and orders require a signed-in persona. An empty cart on `/checkout` sh
 
 ## Pricing
 
-All API money fields look like `{ "cents": 19999, "amount": "199.99" }`. The UI formats cents as USD (`$199.99`).
+All API money fields look like `{ "cents": 19999, "amount": "199.99" }`. The UI formats cents as INR (`₹199.99`).
 
 - Discount for `SAVE10` is `Math.round(subtotalCents * 0.1)`.
-- Shipping is `$5.99` (599 cents). It is free when the subtotal is `$75.00` or more, and `$0.00` when the cart is empty.
+- Shipping is `₹5.99` (599 cents). It is free when the subtotal is `₹75.00` or more, and `₹0.00` when the cart is empty.
 - Tax is `Math.round((subtotal - discount + shipping) * 0.08)`.
 - Total is subtotal − discount + shipping + tax.
 
@@ -103,18 +103,18 @@ One Aura Wireless Headphones (`wireless-headphones`, 19999 cents), no promo:
 
 | | Cents | UI |
 | --- | --- | --- |
-| Subtotal | 19999 | $199.99 |
-| Shipping | 0 | $0.00 |
-| Tax | 1600 | $16.00 |
-| Total | 21599 | $215.99 |
+| Subtotal | 19999 | ₹199.99 |
+| Shipping | 0 | ₹0.00 |
+| Tax | 1600 | ₹16.00 |
+| Total | 21599 | ₹215.99 |
 
 The same item with `SAVE10`:
 
 | | Cents | UI |
 | --- | --- | --- |
-| Discount | 2000 | $20.00 |
-| Tax | 1440 | $14.40 |
-| Total | 19439 | $194.39 |
+| Discount | 2000 | ₹20.00 |
+| Tax | 1440 | ₹14.40 |
+| Total | 19439 | ₹194.39 |
 
 ## Catalog
 
@@ -122,30 +122,30 @@ Twenty products. Slugs are the stable part of product test ids.
 
 | Slug | Title | Price | Stock | Category |
 | --- | --- | --- | --- | --- |
-| `wireless-headphones` | Aura Wireless Headphones | $199.99 | 42 | electronics |
-| `mechanical-keyboard` | Northbeam Mechanical Keyboard | $149.99 | 15 | electronics |
-| `smart-watch` | Pulse Smart Watch | $299.99 | 8 | electronics |
-| `hd-webcam` | Lumen HD Webcam | $69.99 | 33 | electronics |
-| `power-bank` | Fieldline Power Bank | $59.99 | 120 | electronics |
-| `bluetooth-speaker` | Halo Bluetooth Speaker | $159.99 | 0 | electronics |
-| `wireless-mouse` | Drift Wireless Mouse | $39.99 | 54 | electronics |
-| `usb-c-hub` | Harbor USB-C Hub | $49.99 | 22 | electronics |
-| `merino-hoodie` | Men's Merino Hoodie | $89.00 | 18 | apparel |
-| `canvas-tote` | Market Canvas Tote | $28.00 | 40 | apparel |
-| `running-shoes` | Tempo Running Shoes | $120.00 | 12 | apparel |
-| `linen-shirt` | Shore Linen Shirt | $65.00 | 4 | apparel |
-| `testing-javascript` | Testing JavaScript Applications | $44.00 | 26 | books |
-| `playwright-in-practice` | Playwright in Practice | $39.00 | 19 | books |
-| `design-systems-handbook` | Design Systems Handbook | $36.00 | 3 | books |
-| `api-testing-patterns` | API Testing Patterns | $42.00 | 11 | books |
-| `ceramic-pour-over` | Kiln Ceramic Pour Over | $32.00 | 28 | home-goods |
-| `linen-throw` | Harbor Linen Throw | $78.00 | 16 | home-goods |
-| `trail-bottle` | Summit Trail Bottle | $34.00 | 45 | sports |
-| `studio-yoga-mat` | Studio Yoga Mat | $48.00 | 21 | sports |
+| `wireless-headphones` | Aura Wireless Headphones | ₹199.99 | 42 | electronics |
+| `mechanical-keyboard` | Northbeam Mechanical Keyboard | ₹149.99 | 15 | electronics |
+| `smart-watch` | Pulse Smart Watch | ₹299.99 | 8 | electronics |
+| `hd-webcam` | Lumen HD Webcam | ₹69.99 | 33 | electronics |
+| `power-bank` | Fieldline Power Bank | ₹59.99 | 120 | electronics |
+| `bluetooth-speaker` | Halo Bluetooth Speaker | ₹159.99 | 0 | electronics |
+| `wireless-mouse` | Drift Wireless Mouse | ₹39.99 | 54 | electronics |
+| `usb-c-hub` | Harbor USB-C Hub | ₹49.99 | 22 | electronics |
+| `merino-hoodie` | Men's Merino Hoodie | ₹89.00 | 18 | apparel |
+| `canvas-tote` | Market Canvas Tote | ₹28.00 | 40 | apparel |
+| `running-shoes` | Tempo Running Shoes | ₹120.00 | 12 | apparel |
+| `linen-shirt` | Shore Linen Shirt | ₹65.00 | 4 | apparel |
+| `testing-javascript` | Testing JavaScript Applications | ₹44.00 | 26 | books |
+| `playwright-in-practice` | Playwright in Practice | ₹39.00 | 19 | books |
+| `design-systems-handbook` | Design Systems Handbook | ₹36.00 | 3 | books |
+| `api-testing-patterns` | API Testing Patterns | ₹42.00 | 11 | books |
+| `ceramic-pour-over` | Kiln Ceramic Pour Over | ₹32.00 | 28 | home-goods |
+| `linen-throw` | Harbor Linen Throw | ₹78.00 | 16 | home-goods |
+| `trail-bottle` | Summit Trail Bottle | ₹34.00 | 45 | sports |
+| `studio-yoga-mat` | Studio Yoga Mat | ₹48.00 | 21 | sports |
 
 Stock text is `Out of stock`, `Low stock · {n} left` when 1–5 remain, or `{n} in stock`.
 
-Search is debounced 300ms. `filters-pending` has `data-pending="true"` until the debounced request is sent. Sort values are `featured`, `price-asc`, `price-desc`, and `name-asc`. Price inputs are whole dollars from 0 to 300, inclusive. Deep link one category with `/catalog?category=electronics`.
+Search is debounced 300ms. `filters-pending` has `data-pending="true"` until the debounced request is sent. Sort values are `featured`, `price-asc`, `price-desc`, and `name-asc`. Price inputs are whole rupees from 0 to 300, inclusive. Deep link one category with `/catalog?category=electronics`.
 
 `GET /api/products` accepts `search`, `category`, `categories` (comma-separated), `minPrice`, `maxPrice`, `sort`, `page`, `pageSize`, and `limit`. Omit `page` to return every match. The admin table asks for `page` and `pageSize=5`.
 

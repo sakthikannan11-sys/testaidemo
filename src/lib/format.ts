@@ -10,8 +10,8 @@ export function formatAmount(cents: number): string {
 export function formatCurrency(cents: number): string {
   const sign = cents < 0 ? '-' : '';
   const absolute = Math.abs(cents);
-  const dollars = Math.floor(absolute / 100).toLocaleString('en-US');
-  return `${sign}$${dollars}.${String(absolute % 100).padStart(2, '0')}`;
+  const rupees = Math.floor(absolute / 100).toLocaleString('en-IN');
+  return `${sign}₹${rupees}.${String(absolute % 100).padStart(2, '0')}`;
 }
 
 export function toMoney(cents: number): Money {

@@ -4,7 +4,7 @@ export default function PromoWidgetPage() {
   return (
     <main data-testid="iframe-promo-root" className="bg-indigo-700 px-4 py-4 text-white">
       <p data-testid="iframe-promo-text" className="text-sm font-medium">
-        Free shipping on orders of $75 or more. Use code SAVE10.
+        Free shipping on orders of ₹75 or more. Use code SAVE10.
       </p>
       <button
         type="button"
