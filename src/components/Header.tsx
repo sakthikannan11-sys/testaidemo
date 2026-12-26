@@ -14,7 +14,7 @@ const NAV = [
   { href: '/catalog', testId: 'nav-catalog', label: 'Catalog' },
   { href: '/orders', testId: 'nav-orders', label: 'Orders' },
   { href: '/wishlist', testId: 'nav-wishlist', label: 'Wishlist', count: true },
-  { href: '/guide', testId: 'nav-guide', label: 'Guide' },
+  { href: '/guide', testId: 'nav-guide', label: 'Test Guide' },
   { href: '/admin/inventory', testId: 'nav-admin', label: 'Admin' },
 ];
 
@@ -72,7 +72,7 @@ export function Header({ locked = false }: { locked?: boolean }) {
             Wishlist <span data-testid="wishlist-count">{wishlist.length}</span>
           </Link>
           <Link href="/guide" data-testid="nav-guide" className="rounded-lg px-3 py-2 text-sm font-semibold text-white/95 hover:bg-white/15">
-            Guide
+            Test Guide
           </Link>
           {isAdmin ? (
             <Link href="/admin/inventory" data-testid="nav-admin" className="rounded-lg px-3 py-2 text-sm font-semibold text-white/95 hover:bg-white/15">

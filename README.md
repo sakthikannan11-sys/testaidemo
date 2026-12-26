@@ -293,7 +293,7 @@ Naming convention:
 | --- | --- |
 | `skip-to-content` | Skip link |
 | `logo` | Home |
-| `nav-catalog`, `nav-orders`, `nav-wishlist`, `nav-guide`, `nav-admin` | Desktop links. `nav-admin` reads Admin and is present only for `admin_user` |
+| `nav-catalog`, `nav-orders`, `nav-wishlist`, `nav-guide`, `nav-admin` | Desktop links. `nav-guide` reads Test Guide. `nav-admin` reads Admin and is present only for `admin_user` |
 | `wishlist-count` | Count inside the wishlist link |
 | `shop-menu`, `shop-menu-button`, `shop-menu-dropdown` | Hover or click to open. Closes after 3 seconds, or sooner when the pointer leaves |
 | `shop-menu-all`, `shop-menu-electronics`, `shop-menu-apparel`, `shop-menu-books`, `shop-menu-home-goods`, `shop-menu-sports` | |
