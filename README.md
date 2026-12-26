@@ -400,7 +400,7 @@ Naming convention:
 - `iframe-promo-text`
 - `iframe-promo-cta` posts `{ source: "testaidemo-promo", code: "SAVE10" }` to the parent
 
-The parent shows `iframe-message`: `No iframe message yet` or `Iframe sent code SAVE10`.
+The parent shows `iframe-message` only after the iframe posts a code: `Iframe sent code SAVE10`.
 
 ## Example
 

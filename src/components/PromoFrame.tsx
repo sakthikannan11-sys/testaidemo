@@ -26,9 +26,11 @@ export function PromoFrame() {
         data-testid="promo-iframe"
         className="h-44 w-full rounded-xl border border-zinc-200 bg-white"
       />
-      <p data-testid="iframe-message" className="text-sm font-medium text-zinc-800">
-        {code ? `Iframe sent code ${code}` : 'No iframe message yet'}
-      </p>
+      {code ? (
+        <p data-testid="iframe-message" className="text-sm font-medium text-zinc-800">
+          Iframe sent code {code}
+        </p>
+      ) : null}
     </section>
   );
 }
