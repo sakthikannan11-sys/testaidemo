@@ -38,7 +38,7 @@ function OrdersList() {
                 </Link>
                 <p className="text-sm text-zinc-600">{new Date(order.createdAt).toLocaleString()}</p>
               </div>
-              <p data-testid={`order-total-${order.id}`} className="font-semibold">{formatCurrency(order.totals.total.cents)}</p>
+              <p data-testid={`order-total-${order.id}`} className="font-semibold">{formatCurrency(order.totals.total.paise)}</p>
               <button
                 type="button"
                 data-testid={`order-invoice-${order.id}`}

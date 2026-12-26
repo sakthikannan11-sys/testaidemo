@@ -42,7 +42,7 @@ function OrderDetail() {
           </li>
         ))}
       </ul>
-      <p data-testid="order-detail-total" className="text-lg font-semibold">{formatCurrency(order.totals.total.cents)}</p>
+      <p data-testid="order-detail-total" className="text-lg font-semibold">{formatCurrency(order.totals.total.paise)}</p>
       {error ? <Banner testId="invoice-error" tone="error">{error}</Banner> : null}
       <div className="flex gap-3">
         <button

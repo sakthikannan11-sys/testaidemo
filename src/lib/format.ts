@@ -14,8 +14,8 @@ export function formatCurrency(cents: number): string {
   return `${sign}₹${rupees}.${String(absolute % 100).padStart(2, '0')}`;
 }
 
-export function toMoney(cents: number): Money {
-  return { cents, amount: formatAmount(cents) };
+export function toMoney(paise: number): Money {
+  return { paise, amount: formatAmount(paise) };
 }
 
 export function availabilityFor(stock: number): Availability {

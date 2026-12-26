@@ -55,7 +55,7 @@ export type PaymentSummary = {
 };
 
 export type Money = {
-  cents: number;
+  paise: number;
   amount: string;
 };
 

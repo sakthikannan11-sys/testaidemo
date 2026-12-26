@@ -25,16 +25,16 @@ export async function POST(request: Request) {
     );
   }
 
-  const subtotalCents = Number(body.data.subtotalCents ?? 0);
-  const safeSubtotal = Number.isFinite(subtotalCents) && subtotalCents > 0 ? Math.round(subtotalCents) : 0;
-  const discountCents = code === SAVE_PROMO ? Math.round(safeSubtotal * 0.1) : 0;
+  const subtotalPaise = Number(body.data.subtotalPaise ?? 0);
+  const safeSubtotal = Number.isFinite(subtotalPaise) && subtotalPaise > 0 ? Math.round(subtotalPaise) : 0;
+  const discountPaise = code === SAVE_PROMO ? Math.round(safeSubtotal * 0.1) : 0;
 
   return json(
     {
       code,
       description: '10% off your subtotal',
-      discountCents,
-      discount: formatAmount(discountCents),
+      discountPaise,
+      discount: formatAmount(discountPaise),
     },
     200,
     chaos.delayMs,

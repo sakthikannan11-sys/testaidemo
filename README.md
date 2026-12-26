@@ -2,7 +2,7 @@
 
 A captcha-free e-commerce sandbox for practicing UI, API, and end-to-end automation with Playwright, Cypress, or Selenium.
 
-The storefront is deterministic until you opt into chaos from the QA control panel. Every interactive control exposes a stable `data-testid`. Money in the API is integer cents so assertions do not depend on floating point.
+The storefront is deterministic until you opt into chaos from the QA control panel. Every interactive control exposes a stable `data-testid`. Money in the API is integer paise so assertions do not depend on floating point.
 
 ## Live demo
 
@@ -92,16 +92,16 @@ Checkout and orders require a signed-in persona. An empty cart on `/checkout` sh
 
 ## Pricing
 
-All API money fields look like `{ "cents": 19999, "amount": "199.99" }`. The UI formats cents as INR (`₹199.99`).
+All API money fields look like `{ "paise": 19999, "amount": "199.99" }`. The UI formats paise as INR (`₹199.99`).
 
-- Discount for `SAVE10` is `Math.round(subtotalCents * 0.1)`.
-- Shipping is `₹5.99` (599 cents). It is free when the subtotal is `₹75.00` or more, and `₹0.00` when the cart is empty.
+- Discount for `SAVE10` is `Math.round(subtotalPaise * 0.1)`.
+- Shipping is `₹5.99` (599 paise). It is free when the subtotal is `₹75.00` or more, and `₹0.00` when the cart is empty.
 - Tax is `Math.round((subtotal - discount + shipping) * 0.08)`.
 - Total is subtotal − discount + shipping + tax.
 
-One Aura Wireless Headphones (`wireless-headphones`, 19999 cents), no promo:
+One Aura Wireless Headphones (`wireless-headphones`, 19999 paise), no promo:
 
-| | Cents | UI |
+| | Paise | UI |
 | --- | --- | --- |
 | Subtotal | 19999 | ₹199.99 |
 | Shipping | 0 | ₹0.00 |
@@ -110,7 +110,7 @@ One Aura Wireless Headphones (`wireless-headphones`, 19999 cents), no promo:
 
 The same item with `SAVE10`:
 
-| | Cents | UI |
+| | Paise | UI |
 | --- | --- | --- |
 | Discount | 2000 | ₹20.00 |
 | Tax | 1440 | ₹14.40 |

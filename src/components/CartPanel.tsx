@@ -40,7 +40,7 @@ export function CartPanel({ showViewCart = false }: { showViewCart?: boolean }) 
       await fetchJson('/api/promo/validate', {
         method: 'POST',
         auth: false,
-        body: JSON.stringify({ code, subtotalCents: totals.subtotal.cents }),
+        body: JSON.stringify({ code, subtotalPaise: totals.subtotal.paise }),
       });
       setPromoCode(code.trim().toUpperCase());
     } catch (caught) {
@@ -171,23 +171,23 @@ export function CartPanel({ showViewCart = false }: { showViewCart?: boolean }) 
       <dl className="space-y-2 text-sm">
         <div className="flex justify-between">
           <dt>Subtotal</dt>
-          <dd data-testid="cart-subtotal">{formatCurrency(totals.subtotal.cents)}</dd>
+          <dd data-testid="cart-subtotal">{formatCurrency(totals.subtotal.paise)}</dd>
         </div>
         <div className="flex justify-between">
           <dt>Discount</dt>
-          <dd data-testid="cart-discount">{formatCurrency(totals.discount.cents)}</dd>
+          <dd data-testid="cart-discount">{formatCurrency(totals.discount.paise)}</dd>
         </div>
         <div className="flex justify-between">
           <dt>Shipping</dt>
-          <dd data-testid="cart-shipping">{formatCurrency(totals.shipping.cents)}</dd>
+          <dd data-testid="cart-shipping">{formatCurrency(totals.shipping.paise)}</dd>
         </div>
         <div className="flex justify-between">
           <dt>Tax</dt>
-          <dd data-testid="cart-tax">{formatCurrency(totals.tax.cents)}</dd>
+          <dd data-testid="cart-tax">{formatCurrency(totals.tax.paise)}</dd>
         </div>
         <div className="flex justify-between text-base font-semibold">
           <dt>Total</dt>
-          <dd data-testid="cart-total">{formatCurrency(totals.total.cents)}</dd>
+          <dd data-testid="cart-total">{formatCurrency(totals.total.paise)}</dd>
         </div>
       </dl>
 

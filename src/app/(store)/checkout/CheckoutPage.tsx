@@ -207,11 +207,11 @@ function CheckoutWizard() {
             ))}
           </ul>
           <dl className="space-y-1 text-sm">
-            <div className="flex justify-between"><dt>Subtotal</dt><dd data-testid="summary-subtotal">{formatCurrency(totals.subtotal.cents)}</dd></div>
-            <div className="flex justify-between"><dt>Discount</dt><dd data-testid="summary-discount">{formatCurrency(totals.discount.cents)}</dd></div>
-            <div className="flex justify-between"><dt>Shipping</dt><dd data-testid="summary-shipping">{formatCurrency(totals.shipping.cents)}</dd></div>
-            <div className="flex justify-between"><dt>Tax</dt><dd data-testid="summary-tax">{formatCurrency(totals.tax.cents)}</dd></div>
-            <div className="flex justify-between text-base font-semibold"><dt>Total</dt><dd data-testid="summary-total">{formatCurrency(totals.total.cents)}</dd></div>
+            <div className="flex justify-between"><dt>Subtotal</dt><dd data-testid="summary-subtotal">{formatCurrency(totals.subtotal.paise)}</dd></div>
+            <div className="flex justify-between"><dt>Discount</dt><dd data-testid="summary-discount">{formatCurrency(totals.discount.paise)}</dd></div>
+            <div className="flex justify-between"><dt>Shipping</dt><dd data-testid="summary-shipping">{formatCurrency(totals.shipping.paise)}</dd></div>
+            <div className="flex justify-between"><dt>Tax</dt><dd data-testid="summary-tax">{formatCurrency(totals.tax.paise)}</dd></div>
+            <div className="flex justify-between text-base font-semibold"><dt>Total</dt><dd data-testid="summary-total">{formatCurrency(totals.total.paise)}</dd></div>
           </dl>
           <div className="flex gap-3">
             <button type="button" data-testid="checkout-back" className={buttonSecondary} onClick={() => setStep('payment')}>Back</button>
@@ -226,7 +226,7 @@ function CheckoutWizard() {
         <section data-testid="order-confirmation" className={`${cardClass} space-y-4 p-6`}>
           <h2 className="text-2xl font-semibold">Order confirmed</h2>
           <p>Order ID <strong data-testid="order-id">{order.id}</strong></p>
-          <p data-testid="order-total">{formatCurrency(order.totals.total.cents)}</p>
+          <p data-testid="order-total">{formatCurrency(order.totals.total.paise)}</p>
           {invoiceError ? <Banner testId="invoice-error" tone="error">{invoiceError}</Banner> : null}
           <div className="flex flex-wrap gap-3">
             <button
